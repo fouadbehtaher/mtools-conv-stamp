@@ -1,0 +1,25 @@
+--- mtools-4.0.50/file.c	2025-02-04 01:21:35.000000000 +0200
++++ mtools-fixed/file.c	2026-12-08 03:02:29.688427930 +0200
+@@ -493,7 +493,10 @@
+ 	accum = DOS_YEAR(dir) - 1970; /* years past */
+ 
+ 	/* days passed */
+-	accum = accum * 365L + month[DOS_MONTH(dir)-1] + DOS_DAY(dir);
++	/* month 0 is not a valid on-disk value; treating it as January keeps
++	   the index inside the table */
++	accum = accum * 365L + (DOS_MONTH(dir) ? month[DOS_MONTH(dir)-1] : 0)
++		+ DOS_DAY(dir);
+ 
+ 	/* leap years */
+ 	accum += (DOS_YEAR(dir) - 1972) / 4L;
+--- mtools-4.0.50/directory.c	2025-02-04 01:21:14.000000000 +0200
++++ mtools-fixed/directory.c	2026-12-08 03:02:29.688427930 +0200
+@@ -113,7 +113,7 @@
+ 	sec = (uint8_t) (now->tm_sec / 2);
+ 	ndir->ctime[1] = ndir->time[1] = hour + min_hi;
+ 	ndir->ctime[0] = ndir->time[0] = min_low + sec;
+-	year = (uint8_t) ((now->tm_year - 80) << 1);
++	year = (uint8_t) ((now->tm_year - 80) * 2);
+ 	month_hi = (uint8_t) ((now->tm_mon + 1) >> 3);
+ 	month_low = (uint8_t) ((now->tm_mon + 1) << 5);
+ 	day = (uint8_t) (now->tm_mday);
