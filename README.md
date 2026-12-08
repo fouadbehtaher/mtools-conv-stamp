@@ -32,3 +32,9 @@ Reported to info-mtools@gnu.org on 2026-12-08.
 Precedent: dosfstools fixed the same bug in `date_dos2unix()`
 (commit 2aad1c83c7d010de36afbe79c9fde22c50aa2f74, 2015, reported by Hanno Böck).
 The same code is present in AOSP `platform/external/mtools` (`file.c`, main branch).
+
+## Files
+
+- `mtools-conv-stamp.patch` - the fix for `file.c` and `directory.c`
+- `gen_poc.py` - builds the malformed image (2048 bytes, md5 `3a7e8250b065a6b65fc2e85ef47150e5`)
+- `poc-mtools-month0.img.b64` - that image, base64 encoded; decode with `base64 -d poc-mtools-month0.img.b64 > poc-mtools-month0.img`
